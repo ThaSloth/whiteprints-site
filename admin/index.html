@@ -28,8 +28,8 @@
 <div id="ecra-config" class="login" hidden>
 <div class="login-caixa">
 <img src="../assets/logo-branco.svg" alt="whiteprints" class="login-logo">
-<p>Falta ligar o site ao Supabase.</p>
-<p class="mute peq">No GitHub, abra <span class="mono">js/config.js</span> e cole o Project URL e a chave anon (os mesmos da app).</p>
+<p>O admin não consegue ligar ao Supabase.</p>
+<p class="mute peq" id="diag"></p>
 </div>
 </div>
 
@@ -100,8 +100,9 @@
 </main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../vendor/supabase.js"></script>
 <script src="../js/config.js"></script>
+<script src="../js/ligacao.js"></script>
 <script src="../js/textos.js"></script>
 <script src="admin.js"></script>
 </body>

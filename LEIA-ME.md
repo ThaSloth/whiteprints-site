@@ -7,6 +7,7 @@ Site estático (sem servidor): fica alojado de graça no GitHub Pages e usa o **
 | `index.html`, `css/`, `js/` | O site (página única com 01 Serviços, 02 Trabalhos, 03 Pedido de orçamento) |
 | `admin/` | O painel em **www.whiteprints.pt/admin** (email + palavra-passe) |
 | `assets/` | Logótipo, ícone, imagem de partilha |
+| `vendor/` | Biblioteca do Supabase usada pelo admin (vai com o site — não depende de servidores externos) |
 | `servicos/`, `portfolio/`, `orcamento/`, `sobre-nos/`, `inicio/`, `loja/`, `cart/` | Redirecionam os endereços antigos do Squarespace para a secção certa (não se perde o que o Google já conhece) |
 | `sitemap.xml`, `robots.txt`, `404.html`, `.nojekyll` | SEO e GitHub Pages — não apagar |
 | `supabase_site.sql` | Cria as tabelas e o espaço de imagens no Supabase |
@@ -31,6 +32,8 @@ window.WP_CONFIG = {
   supabaseAnonKey: 'a chave anon / publishable'
 };
 ```
+
+Em alternativa, pode copiar o `config.js` da app e colá-lo por cima deste — o site também o reconhece.
 
 ⚠️ Nunca a chave `service_role` / secret.
 

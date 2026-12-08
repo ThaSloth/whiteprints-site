@@ -6,7 +6,12 @@
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-  if (!CFG.supabaseUrl || !CFG.supabaseAnonKey || !window.supabase) { $('#ecra-config').hidden = false; return; }
+  var diag = !window.supabase ? 'A biblioteca do Supabase (vendor/supabase.js) não carregou. Confirme que a pasta «vendor» foi enviada para o GitHub.'
+    : !CFG._configCarregado ? 'O ficheiro js/config.js não foi encontrado ou tem um erro de escrita (aspas ou vírgulas). Confirme que está em js/config.js.'
+    : !CFG.supabaseUrl ? 'O js/config.js não tem o Project URL (https://xxxx.supabase.co).'
+    : !/^https:\/\/.+/.test(CFG.supabaseUrl) ? 'O Project URL no js/config.js tem de começar por https:// — está: ' + CFG.supabaseUrl
+    : !CFG.supabaseAnonKey ? 'O js/config.js não tem a chave anon / publishable.' : '';
+  if (diag) { $('#diag').textContent = diag + ' Se acabou de alterar o ficheiro, espere 2 minutos e recarregue com ⌘⇧R.'; $('#ecra-config').hidden = false; return; }
   var supa = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
   var BUCKET = 'site';
   function urlPub(path) { return supa.storage.from(BUCKET).getPublicUrl(path).data.publicUrl; }
