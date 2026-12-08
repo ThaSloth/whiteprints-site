@@ -8,7 +8,7 @@ Site estático (sem servidor): fica alojado de graça no GitHub Pages e usa o **
 | `admin/` | O painel em **www.whiteprints.pt/admin** (email + palavra-passe) |
 | `assets/` | Logótipo, ícone, imagem de partilha |
 | `servicos/`, `portfolio/`, `orcamento/`, `sobre-nos/`, `inicio/`, `loja/`, `cart/` | Redirecionam os endereços antigos do Squarespace para a secção certa (não se perde o que o Google já conhece) |
-| `sitemap.xml`, `robots.txt`, `404.html`, `CNAME`, `.nojekyll` | SEO e GitHub Pages — não apagar |
+| `sitemap.xml`, `robots.txt`, `404.html`, `.nojekyll` | SEO e GitHub Pages — não apagar |
 | `supabase_site.sql` | Cria as tabelas e o espaço de imagens no Supabase |
 
 Faça os passos por ordem. Conte com cerca de 30–40 minutos, mais o tempo de propagação do DNS.
@@ -37,15 +37,15 @@ window.WP_CONFIG = {
 ## 3 — GitHub Pages (10 min)
 
 1. github.com → **New repository** → nome `whiteprints-site` → **Public** → Create.
-2. **uploading an existing file** → arraste **todo o conteúdo desta pasta** (incluindo `CNAME` e `.nojekyll`; se o Mac esconder o `.nojekyll`, use ⌘⇧. no Finder para o ver). **Commit changes**.
+2. **uploading an existing file** → arraste **todo o conteúdo desta pasta** (incluindo `.nojekyll`; se o Mac o esconder, use ⌘⇧. no Finder para o ver). **Commit changes**.
 3. **Settings → Pages** → Source: *Deploy from a branch* → branch `main`, pasta `/ (root)` → **Save**.
-4. Em **Custom domain** deve aparecer `www.whiteprints.pt` (vem do ficheiro `CNAME`). Se não aparecer, escreva-o e guarde.
 
-Enquanto o DNS não muda, o site já se vê em `https://O-SEU-UTILIZADOR.github.io/whiteprints-site/` — mas aí as letras/imagens podem falhar, porque o site está feito para a raiz do domínio. O teste a sério é depois do passo 4.
+O site fica a funcionar em `https://O-SEU-UTILIZADOR.github.io/whiteprints-site/` (e o admin em `…/whiteprints-site/admin/`). Podem usá-lo e testá-lo aí o tempo que quiserem — o whiteprints.pt continua no Squarespace até ao passo 4. (O Google não indexa este endereço de teste como site duplicado: a página indica que o endereço oficial é www.whiteprints.pt.)
 
-## 4 — Mudar o domínio do Squarespace para o GitHub (10 min + propagação)
+## 4 — Mudar o domínio do Squarespace para o GitHub (10 min + propagação) — só quando decidirem
 
-Onde estiver a gestão do DNS de whiteprints.pt (provavelmente **Squarespace → Domains → whiteprints.pt → DNS**):
+1. No GitHub: **Settings → Pages → Custom domain** → escreva `www.whiteprints.pt` → **Save**. (O GitHub cria sozinho um ficheiro `CNAME` no repositório — não o apaguem depois.)
+2. onde estiver a gestão do DNS de whiteprints.pt (provavelmente **Squarespace → Domains → whiteprints.pt → DNS**):
 
 **Apague só** os registos que apontam o site para o Squarespace (os `A` de `@` e o `CNAME` de `www` do Squarespace) e **crie**:
 
@@ -91,7 +91,7 @@ Nota: os textos alterados no admin entram no site assim que a página abre (o Go
 
 ## 7 — Atualizar o site no futuro
 
-GitHub → repositório → **Add file → Upload files** → arrastar por cima os ficheiros novos → **Commit**. Nunca apague `CNAME` nem `js/config.js`.
+GitHub → repositório → **Add file → Upload files** → arrastar por cima os ficheiros novos → **Commit**. Nunca apague `CNAME` (depois do passo 4) nem `js/config.js`.
 
 ## Se algo correr mal
 

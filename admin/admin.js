@@ -189,7 +189,7 @@
     var v = valorDe(c), largo = c.tipo === 'texto' || c.tipo === 'lista' || c.tipo === 'imagem';
     var ctl;
     if (c.tipo === 'imagem') {
-      var src = /^https?:/.test(v) ? v : (v || '');
+      var src = /^https?:/.test(v) ? v : (v ? '../' + v.replace(/^\//, '') : '');
       ctl = '<div class="img-seo"><img src="' + esc(src) + '" alt=""><label class="btn">Escolher imagem<input type="file" accept="image/*" hidden data-img="' + c.key + '"></label></div><input type="hidden" data-key="' + c.key + '" value="' + esc(v) + '">';
     } else if (c.tipo === 'texto') ctl = '<textarea data-key="' + c.key + '" rows="3"' + (c.max ? ' data-max="' + c.max + '"' : '') + '>' + esc(v) + '</textarea>';
     else ctl = '<input type="text" data-key="' + c.key + '" value="' + esc(v) + '"' + (c.max ? ' data-max="' + c.max + '"' : '') + '>';

@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin — whiteprints</title>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Martian+Mono:wght@400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/admin/admin.css">
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
 <div id="ecra-login" class="login" hidden>
 <form id="form-login" class="login-caixa">
-<img src="/assets/logo-branco.svg" alt="whiteprints" class="login-logo">
+<img src="../assets/logo-branco.svg" alt="whiteprints" class="login-logo">
 <p class="mono mute">admin do site</p>
 <label class="campo">Email<input type="email" name="email" required autocomplete="username"></label>
 <label class="campo">Palavra-passe<input type="password" name="password" required autocomplete="current-password"></label>
@@ -27,7 +27,7 @@
 
 <div id="ecra-config" class="login" hidden>
 <div class="login-caixa">
-<img src="/assets/logo-branco.svg" alt="whiteprints" class="login-logo">
+<img src="../assets/logo-branco.svg" alt="whiteprints" class="login-logo">
 <p>Falta ligar o site ao Supabase.</p>
 <p class="mute peq">No GitHub, abra <span class="mono">js/config.js</span> e cole o Project URL e a chave anon (os mesmos da app).</p>
 </div>
@@ -35,7 +35,7 @@
 
 <div id="app" class="app" hidden>
 <aside class="lado">
-<img src="/assets/logo-branco.svg" alt="whiteprints" class="lado-logo">
+<img src="../assets/logo-branco.svg" alt="whiteprints" class="lado-logo">
 <p class="mono mute peq">admin do site</p>
 <nav class="tabs" aria-label="Secções">
 <button type="button" data-tab="trabalhos" class="tab on">Trabalhos</button>
@@ -43,7 +43,7 @@
 <button type="button" data-tab="seo" class="tab">SEO e Google</button>
 <button type="button" data-tab="pedidos" class="tab">Pedidos <span id="badge" class="badge" hidden></span></button>
 </nav>
-<a href="/" target="_blank" rel="noopener" class="ver">Ver o site ↗</a>
+<a href="../" target="_blank" rel="noopener" class="ver">Ver o site ↗</a>
 <div class="quem"><span id="quem"></span> · <button type="button" id="sair" class="link">sair</button></div>
 </aside>
 
@@ -101,8 +101,8 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="/js/config.js"></script>
-<script src="/js/textos.js"></script>
-<script src="/admin/admin.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/textos.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>
