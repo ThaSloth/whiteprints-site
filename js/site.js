@@ -3,7 +3,7 @@
   'use strict';
   var CFG = window.WP_CONFIG || {};
   var temSupa = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
-  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduz = false; /* os efeitos funcionam sempre, mesmo com «Reduzir movimento» ligado no sistema */
   var rato = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
