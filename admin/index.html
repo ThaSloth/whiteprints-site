@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — whiteprints</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Martian+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+<div id="ecra-login" class="login" hidden>
+<form id="form-login" class="login-caixa">
+<img src="/assets/logo-branco.svg" alt="whiteprints" class="login-logo">
+<p class="mono mute">admin do site</p>
+<label class="campo">Email<input type="email" name="email" required autocomplete="username"></label>
+<label class="campo">Palavra-passe<input type="password" name="password" required autocomplete="current-password"></label>
+<p class="erro" id="login-erro" hidden></p>
+<button class="btn btn-acc" type="submit">Entrar</button>
+<p class="mute peq">Usem as mesmas contas da app (André e Marina).</p>
+</form>
+</div>
+
+<div id="ecra-config" class="login" hidden>
+<div class="login-caixa">
+<img src="/assets/logo-branco.svg" alt="whiteprints" class="login-logo">
+<p>Falta ligar o site ao Supabase.</p>
+<p class="mute peq">No GitHub, abra <span class="mono">js/config.js</span> e cole o Project URL e a chave anon (os mesmos da app).</p>
+</div>
+</div>
+
+<div id="app" class="app" hidden>
+<aside class="lado">
+<img src="/assets/logo-branco.svg" alt="whiteprints" class="lado-logo">
+<p class="mono mute peq">admin do site</p>
+<nav class="tabs" aria-label="Secções">
+<button type="button" data-tab="trabalhos" class="tab on">Trabalhos</button>
+<button type="button" data-tab="textos" class="tab">Textos do site</button>
+<button type="button" data-tab="seo" class="tab">SEO e Google</button>
+<button type="button" data-tab="pedidos" class="tab">Pedidos <span id="badge" class="badge" hidden></span></button>
+</nav>
+<a href="/" target="_blank" rel="noopener" class="ver">Ver o site ↗</a>
+<div class="quem"><span id="quem"></span> · <button type="button" id="sair" class="link">sair</button></div>
+</aside>
+
+<main class="main">
+<div id="estado" class="estado" role="status" hidden></div>
+
+<section data-painel="trabalhos">
+<div class="cab">
+<div><h1>Trabalhos</h1><p class="mute">Aparecem na faixa «02 Trabalhos», por esta ordem. Use ↑ ↓ para mudar a ordem.</p></div>
+<label class="btn btn-acc">+ Adicionar trabalhos<input type="file" id="novos" accept="image/*" multiple hidden></label>
+</div>
+<div id="zona" class="zona">Arraste fotografias para aqui (JPG, PNG, WebP ou HEIC exportado). O tamanho é reduzido automaticamente.</div>
+<div id="lista-trab" class="lista"></div>
+</section>
+
+<section data-painel="textos" hidden>
+<div class="cab">
+<div><h1>Textos do site</h1><p class="mute">Altere o que quiser e carregue em «Guardar». O site atualiza logo.</p></div>
+<button class="btn btn-acc" type="button" data-guardar="textos">Guardar</button>
+</div>
+<div id="form-textos" class="campos"></div>
+<div class="rodape-acoes"><button class="btn btn-acc" type="button" data-guardar="textos">Guardar</button></div>
+</section>
+
+<section data-painel="seo" hidden>
+<div class="cab">
+<div><h1>SEO e Google</h1><p class="mute">Como o site aparece no Google e quando é partilhado.</p></div>
+<button class="btn btn-acc" type="button" data-guardar="seo">Guardar</button>
+</div>
+<div class="previa" id="previa-google">
+<p class="previa-url">www.whiteprints.pt</p>
+<p class="previa-tit" id="pv-tit"></p>
+<p class="previa-desc" id="pv-desc"></p>
+</div>
+<div id="form-seo" class="campos"></div>
+<div class="dicas">
+<p class="mono acc peq">O que mais pesa nas pesquisas locais</p>
+<ul>
+<li>Perfil da empresa no Google (Google Business Profile) com morada, horário, fotos e avaliações — e o link para www.whiteprints.pt.</li>
+<li>Mesmo nome, telefone e morada em todo o lado (site, Google, Facebook, Instagram).</li>
+<li>Pedir avaliações no Google aos clientes depois de cada trabalho entregue.</li>
+<li>Google Search Console: ver se o site está indexado e enviar o sitemap.</li>
+</ul>
+</div>
+</section>
+
+<section data-painel="pedidos" hidden>
+<div class="cab">
+<div><h1>Pedidos do site</h1><p class="mute">Pedidos de orçamento enviados pelo formulário, do mais recente para o mais antigo.</p></div>
+<button class="btn" type="button" id="recarregar">Atualizar</button>
+</div>
+<div id="lista-ped" class="lista"></div>
+</section>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/textos.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>
