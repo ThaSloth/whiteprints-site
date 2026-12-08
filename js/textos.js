@@ -31,8 +31,8 @@ window.WP_TEXTOS = [
   { grupo: 'Pedido de orçamento', key: 'pedido_titulo', label: 'Título da secção', tipo: 'linha', def: 'Pedido de orçamento' },
   { grupo: 'Pedido de orçamento', key: 'pedido_frase1', label: 'Frase grande — 1.ª linha', tipo: 'linha', def: 'Tens uma ideia?' },
   { grupo: 'Pedido de orçamento', key: 'pedido_frase2', label: 'Frase grande — 2.ª linha (itálico)', tipo: 'linha', def: 'Conta-nos.' },
-  { grupo: 'Pedido de orçamento', key: 'pedido_botao', label: 'Texto do botão', tipo: 'linha', def: 'Enviar pedido' },
-  { grupo: 'Pedido de orçamento', key: 'pedido_sucesso', label: 'Mensagem depois de enviar', tipo: 'texto', def: 'Obrigado! O pedido chegou até nós. Respondemos por email com preço e prazo.' },
+  { grupo: 'Pedido de orçamento', key: 'pedido_botao', label: 'Texto do botão', tipo: 'linha', def: 'Receber formulário' },
+  { grupo: 'Pedido de orçamento', key: 'pedido_sucesso', label: 'Mensagem depois de enviar', tipo: 'texto', def: 'Vê o teu email: enviámos-te o link para nos contares o que precisas. Demora cerca de 2 minutos.' },
 
   { grupo: 'Contactos e rodapé', key: 'contacto_email', label: 'Email', tipo: 'linha', def: 'info@whiteprints.pt' },
   { grupo: 'Contactos e rodapé', key: 'contacto_telefone', label: 'Telefone', tipo: 'linha', def: '+351 915 645 596' },

@@ -195,30 +195,32 @@
     api('site_trabalhos?select=titulo,categoria,imagem&visivel=eq.true&order=ordem.asc,criado_em.asc').then(aplicarTrabalhos).catch(function () {});
   }
 
-  /* ---------- pedido de orçamento ---------- */
+  /* ---------- «Receber formulário» → a app cria o pedido e envia o link por email ---------- */
   var form = $('#form-pedido'), aviso = $('#form-aviso'), feito = $('#form-feito'), t0form = Date.now();
   function avisar(msg) { aviso.textContent = msg; aviso.hidden = !msg; }
   form.addEventListener('submit', function (e) {
     e.preventDefault(); avisar('');
-    var f = form.elements;
-    if (f.website.value) return; /* robô */
-    var det = f.detalhes.value.trim(), em = f.email.value.trim(), tel = f.telefone.value.trim();
-    if (!det) return avisar('Conta-nos o que precisas.');
+    var f = form.elements, nome = f.nome.value.trim(), em = f.email.value.trim();
+    if (f.website.value) return;
+    if (!nome) return avisar('Diz-nos o teu nome.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return avisar('Confirma o email.');
-    if (tel.replace(/\D/g, '').length < 9) return avisar('Confirma o telemóvel.');
-    if (Date.now() - t0form < 2500) return avisar('Tenta outra vez dentro de uns segundos.');
+    if (Date.now() - t0form < 2000) return avisar('Tenta outra vez dentro de uns segundos.');
     if (!temSupa) return avisar('O formulário ainda não está ligado. Escreve-nos para info@whiteprints.pt.');
-    var btn = form.querySelector('.enviar'); btn.disabled = true;
-    fetch(CFG.supabaseUrl + '/rest/v1/site_pedidos', {
+    var btn = form.querySelector('.enviar'), txt = btn.textContent; btn.disabled = true; btn.textContent = 'A enviar…';
+    fetch(CFG.supabaseUrl + '/rest/v1/rpc/wp_site_request', {
       method: 'POST',
-      headers: { apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + CFG.supabaseAnonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-      body: JSON.stringify({ detalhes: det, email: em, telefone: tel, prazo: f.prazo.value || null, whatsapp: f.whatsapp.checked, precisa_design: f.precisa_design.checked })
+      headers: { apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + CFG.supabaseAnonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_name: nome, p_email: em, p_website: f.website.value || null })
     }).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
+      return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j && j.message ? j.message : ''); return j; });
+    }).then(function (res) {
+      $('#form-email').textContent = em;
+      if (res && res.email_enviado === false) $('#form-msg').textContent = 'Recebemos o teu contacto. Enviamos-te o formulário por email muito em breve.';
       form.hidden = true; feito.hidden = false;
-    }).catch(function () {
-      btn.disabled = false;
-      avisar('Não foi possível enviar agora. Tenta de novo ou escreve-nos para info@whiteprints.pt.');
+    }).catch(function (err) {
+      btn.disabled = false; btn.textContent = txt;
+      var m = err && err.message ? err.message : 'Não foi possível enviar agora.';
+      avisar(m + (/info@/.test(m) ? '' : ' Se continuar, escreve-nos para info@whiteprints.pt.'));
     });
   });
 })();

@@ -88,7 +88,19 @@ O que têm de fazer (uma vez):
 - **Trabalhos** — *+ Adicionar trabalhos* (ou arrastar fotos): escolhem várias de uma vez; o tamanho é reduzido sozinho. Depois escrevem título e descrição curta. ↑ ↓ mudam a ordem; «visível» esconde sem apagar; «Trocar imagem»; «Apagar» (pede confirmação). Enquanto não houver nenhum trabalho, o site mostra os seis exemplos do design.
 - **Textos do site** — todos os textos do site (menu, abertura e palavras animadas, estúdio, áreas, pedido, contactos). Os campos alterados ficam com contorno bege; «Guardar» publica.
 - **SEO e Google** — título e descrição que aparecem no Google (com pré-visualização), imagem de partilha, morada e zonas.
-- **Pedidos** — os pedidos de orçamento do formulário, com «Responder» (abre o email), WhatsApp e «Marcar como visto».
+- **Pedidos antigos** — só os pedidos feitos antes da ligação à app.
+
+### Pedidos de orçamento do site
+
+O site só pede **nome e email**. Ao carregar em **«Receber formulário»** acontece o mesmo que carregar em «Novo pedido» na app:
+
+1. o cliente é encontrado pelo email (ou criado como *lead*, origem «formulário»);
+2. é criado o trabalho **«Pedido recebido»** com link, com a nota «Pedido feito no site whiteprints.pt.»;
+3. o cliente recebe **automaticamente** o email «O seu pedido — whiteprints» com o link `pedido.html` para preencher (o mesmo texto que a app usa);
+4. aparece no sino «Novo contacto do site»; quando o cliente preencher, chega o aviso normal «Novo pedido» (sino + email para info@).
+
+Se a mesma pessoa pedir outra vez nas 24 h seguintes sem ter preenchido, recebe de novo o mesmo link (não se cria outro trabalho).
+Precisa do email automático da app configurado (Resend); se não estiver, o sino avisa para enviarem o link a partir do trabalho.
 
 Nota: os textos alterados no admin entram no site assim que a página abre (o Google também os lê). Os textos originais ficam escritos no próprio código como base — se mudarem algo importante para o SEO (título, descrição, nomes das áreas), digam e atualizo também o código.
 
@@ -103,6 +115,7 @@ GitHub → repositório → **Add file → Upload files** → arrastar por cima 
 | Admin diz «Falta ligar o site ao Supabase» | `js/config.js` vazio ou mal colado. |
 | Admin: «Email ou palavra-passe incorretos» | Use as contas da app; confirme em Supabase → Authentication → Users. |
 | Erro ao guardar/enviar imagens no admin | O `supabase_site.sql` não foi corrido (ou deu erro) — corra-o outra vez. |
+| O site deixou de mostrar os textos/trabalhos do admin (mas o admin guarda) | Correram o `supabase_setup.sql` da app, que retira as permissões públicas. Corram outra vez o `supabase_site.sql`. |
 | Formulário diz «Não foi possível enviar» | Igual: falta a tabela `site_pedidos` → corra o SQL. |
 | GitHub Pages diz «DNS check unsuccessful» | Espere; confirme os 4 registos `A` e o `CNAME` de `www`. |
 | O email info@ deixou de funcionar | Foram apagados registos `MX`/`TXT` — reponha-os como estavam. |

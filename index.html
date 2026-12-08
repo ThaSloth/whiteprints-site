@@ -87,7 +87,7 @@
 <section class="estudio" id="estudio">
 <div class="grid">
 <p class="etq" data-t="estudio_etiqueta">Silves · Algarve</p>
-<h2 data-t="estudio_texto" data-rico>A whiteprints é o teu <em>estúdio criativo</em> no Algarve — imprime a tua melhor versão.</h2>
+<h2 data-t="estudio_texto" data-rico>A whiteprints é o vosso estúdio de <em>design e artes gráficas</em> no Algarve — da primeira ideia ao trabalho entregue.</h2>
 </div>
 </section>
 
@@ -145,21 +145,15 @@
 <p class="h2-like" style="margin:0"><span class="pedido-frase"><span data-t="pedido_frase1">Tens uma ideia?</span><br><em data-t="pedido_frase2">Conta-nos.</em></span></p>
 </div>
 <form class="form" id="form-pedido" novalidate>
-<label class="campo largo">Detalhes do pedido<textarea name="detalhes" rows="2" required maxlength="4000"></textarea></label>
+<label class="campo">Nome<input type="text" name="nome" required autocomplete="name" maxlength="200"></label>
 <label class="campo">Email<input type="email" name="email" required autocomplete="email" maxlength="200"></label>
-<label class="campo">Telemóvel<input type="tel" name="telefone" required autocomplete="tel" maxlength="40"></label>
-<label class="campo">Prazo<input type="date" name="prazo"></label>
-<div class="checks">
-<label class="check"><input class="cb" type="checkbox" name="whatsapp" checked> Tenho WhatsApp</label>
-<label class="check"><input class="cb" type="checkbox" name="precisa_design"> Preciso de design</label>
-</div>
 <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <p class="aviso" id="form-aviso" role="alert" hidden></p>
-<button class="enviar" type="submit" data-t="pedido_botao">Enviar pedido</button>
+<button class="enviar" type="submit" data-t="pedido_botao">Receber formulário</button>
 </form>
 <div class="feito" id="form-feito" hidden>
-<p>&gt; pedido recebido</p>
-<p class="acc"><span data-t="pedido_sucesso">Obrigado! O pedido chegou até nós. Respondemos por email com preço e prazo.</span><span class="caret">_</span></p>
+<p>&gt; formulário enviado para <span id="form-email"></span></p>
+<p class="acc"><span id="form-msg" data-t="pedido_sucesso">Vê o teu email: enviámos-te o link para nos contares o que precisas. Demora cerca de 2 minutos.</span><span class="caret">_</span></p>
 </div>
 </div>
 <footer class="rodape">

@@ -7,6 +7,7 @@
   --hdr:96px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--fg)} a:hover{color:var(--acc)}
@@ -110,7 +111,7 @@ html.mira-on .mira{opacity:1}
 .pedido .esq{flex:1 1 320px;min-width:0}
 .pedido .h2-like{margin:0;font-size:clamp(32px,3.6vw,52px);font-weight:600;letter-spacing:-.035em;line-height:1}
 .pedido .h2-like em{font-weight:300}
-.form{flex:1.4 1 480px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 24px}
+.form{flex:1.4 1 480px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 24px;align-content:start;padding-top:36px}
 .campo{display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .campo.largo{grid-column:1/-1}
 .campo input,.campo textarea{background:transparent;border:0;border-bottom:1px solid var(--line2);padding:10px 0;font-size:18px;letter-spacing:0;text-transform:none;color:var(--fg);border-radius:0}
@@ -175,7 +176,7 @@ html.mira-on .mira{opacity:1}
   .trab{flex-basis:290px}
   .pedido .in{padding:64px 20px;gap:36px}
   .pedido .h2-like{font-size:38px}
-  .form{display:flex;flex-direction:column;gap:24px}
+  .form{display:flex;flex-direction:column;gap:24px;padding-top:0}
   .campo input,.campo textarea{font-size:17px}
   .enviar{align-self:stretch;padding:18px}
   .rodape{flex-direction:column;gap:10px;padding:24px 20px 32px}
