@@ -72,6 +72,7 @@ html.mira-on .mira{opacity:1}
 .etq{margin:0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
 .estudio .etq{grid-column:span 3}
 .estudio h2{grid-column:span 9;margin:0;font-size:clamp(28px,2.8vw,40px);line-height:1.08;font-weight:400;letter-spacing:-.025em}
+.estudio h2 em{font-size:1.12em}
 
 /* títulos das secções (01, 02, 03) */
 .sec-tit{margin:0 0 20px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);font-weight:400}
