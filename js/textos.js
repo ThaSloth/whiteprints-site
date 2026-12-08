@@ -45,7 +45,7 @@ window.WP_TEXTOS = [
 window.WP_SEO = [
   { key: 'seo_titulo', label: 'Título nos resultados do Google (≈ 60 caracteres)', tipo: 'linha', max: 70, def: 'whiteprints — Artes Gráficas e Design · Armação de Pêra, Algarve' },
   { key: 'seo_descricao', label: 'Descrição nos resultados do Google (≈ 155 caracteres)', tipo: 'texto', max: 170, def: 'Design gráfico, impressão, fotografia e redes sociais em Armação de Pêra e Silves, Algarve. Cartões de visita, flyers, menus, lonas e têxtil DTF. Peça orçamento.' },
-  { key: 'seo_imagem', label: 'Imagem de partilha (aparece no WhatsApp, Facebook…)', tipo: 'imagem', def: '/assets/og.jpg' },
+  { key: 'seo_imagem', label: 'Imagem de partilha (aparece no WhatsApp, Facebook…)', tipo: 'imagem', def: 'assets/og.jpg' },
   { key: 'negocio_morada', label: 'Morada (rua e número) — ajuda nas pesquisas locais', tipo: 'linha', def: '' },
   { key: 'negocio_codpostal', label: 'Código postal', tipo: 'linha', def: '' },
   { key: 'negocio_localidade', label: 'Localidade', tipo: 'linha', def: 'Silves' },
