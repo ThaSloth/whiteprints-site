@@ -180,7 +180,3 @@ html.mira-on .mira{opacity:1}
   .enviar{align-self:stretch;padding:18px}
   .rodape{flex-direction:column;gap:10px;padding:24px 20px 32px}
 }
-@media (prefers-reduced-motion:reduce){
-  .camada{transition:none}
-  .faixa{scroll-behavior:auto}
-}
