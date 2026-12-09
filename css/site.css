@@ -181,3 +181,9 @@ html.mira-on .mira{opacity:1}
   .enviar{align-self:stretch;padding:18px}
   .rodape{flex-direction:column;gap:10px;padding:24px 20px 32px}
 }
+
+/* botão WhatsApp — círculo com contorno */
+.wa{position:fixed;right:28px;bottom:28px;z-index:40;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--fg);background:rgba(13,12,11,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--fg);transition:background .25s,color .25s}
+.wa svg{display:block}
+.wa:hover,.wa:focus-visible{background:var(--fg);color:var(--bg);outline:none}
+@media (max-width:760px){.wa{right:18px;bottom:18px;width:46px;height:46px}.wa svg{width:18px;height:18px}}
