@@ -187,3 +187,23 @@ html.mira-on .mira{opacity:1}
 .wa svg{display:block}
 .wa:hover,.wa:focus-visible{background:var(--fg);color:var(--bg);outline:none}
 @media (max-width:760px){.wa{right:18px;bottom:18px;width:46px;height:46px}.wa svg{width:18px;height:18px}}
+
+/* janela de mensagem do WhatsApp */
+.wa-painel{position:fixed;right:28px;bottom:96px;z-index:41;width:340px;max-width:calc(100vw - 36px);background:#141311;border:1px solid var(--line2);border-radius:16px;overflow:hidden;color:var(--fg);box-shadow:0 20px 60px rgba(0,0,0,.5);transform-origin:bottom right;animation:waAbre .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes waAbre{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.wa-topo{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.wa-topo b{display:block;font-family:var(--disp);font-weight:600;font-size:16px}
+.wa-topo small{display:block;margin-top:3px;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--mute)}
+.wa-fechar{background:none;border:0;color:var(--mute);font-size:24px;line-height:1;cursor:pointer;padding:0 2px}
+.wa-fechar:hover{color:var(--fg)}
+.wa-corpo{padding:18px;min-height:96px;background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/14px 14px}
+.wa-bolha{margin:0;max-width:86%;padding:11px 14px;background:var(--bg);border:1px solid var(--line2);border-radius:4px 14px 14px 14px;font-size:14px;line-height:1.45;white-space:pre-line}
+.wa-form{display:flex;align-items:flex-end;gap:10px;padding:12px 12px 6px 18px;border-top:1px solid var(--line)}
+.wa-form textarea{flex:1;resize:none;background:none;border:0;border-bottom:1px solid var(--line2);color:var(--fg);font:inherit;font-size:14px;line-height:1.4;padding:6px 0;max-height:120px;outline:none}
+.wa-form textarea:focus{border-color:var(--acc)}
+.wa-form textarea::placeholder{color:var(--mute)}
+.wa-enviar{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--fg);background:none;color:var(--fg);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,color .25s}
+.wa-enviar:hover,.wa-enviar:focus-visible{background:var(--fg);color:var(--bg);outline:none}
+.wa-nota{margin:0;padding:0 18px 12px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.wa[aria-expanded="true"]{background:var(--fg);color:var(--bg)}
+@media (max-width:760px){.wa-painel{right:18px;left:18px;width:auto;max-width:none;bottom:80px}}

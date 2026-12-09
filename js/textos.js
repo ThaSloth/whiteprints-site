@@ -38,7 +38,10 @@ window.WP_TEXTOS = [
   { grupo: 'Contactos e rodapé', key: 'contacto_telefone', label: 'Telefone', tipo: 'linha', def: '+351 915 645 596' },
   { grupo: 'Contactos e rodapé', key: 'contacto_horario', label: 'Horário', tipo: 'linha', def: 'Seg–Sex 09:00–18:30 · Sáb 09:00–13:00' },
   { grupo: 'Contactos e rodapé', key: 'link_instagram', label: 'Link do Instagram', tipo: 'linha', def: 'https://instagram.com/_whiteprints/' },
-  { grupo: 'Contactos e rodapé', key: 'link_whatsapp', label: 'Link do WhatsApp', tipo: 'linha', def: 'https://wa.me/message/7SPKF7ZRDGOWN1' }
+  { grupo: 'Contactos e rodapé', key: 'link_whatsapp', label: 'Link do WhatsApp', tipo: 'linha', def: 'https://wa.me/message/7SPKF7ZRDGOWN1' },
+  { grupo: 'Janela do WhatsApp', key: 'whatsapp_numero', label: 'Número do WhatsApp (com indicativo)', tipo: 'linha', def: '+351 915 645 596' },
+  { grupo: 'Janela do WhatsApp', key: 'whatsapp_saudacao', label: 'Mensagem de boas-vindas', tipo: 'texto', def: 'Olá! 👋 Conta-nos o que precisas e respondemos por WhatsApp assim que possível.' },
+  { grupo: 'Janela do WhatsApp', key: 'whatsapp_estado', label: 'Linha por baixo do nome', tipo: 'linha', def: 'Respondemos Seg–Sex 9h–18h30' }
 ];
 
 /* Campos de SEO (separador «SEO» do admin). */

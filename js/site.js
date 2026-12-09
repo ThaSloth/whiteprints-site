@@ -195,6 +195,36 @@
     api('site_trabalhos?select=titulo,categoria,imagem&visivel=eq.true&order=ordem.asc,criado_em.asc').then(aplicarTrabalhos).catch(function () {});
   }
 
+
+  /* ---------- janela do WhatsApp ---------- */
+  (function () {
+    var bt = $('.wa'), pn = $('#wa-painel'), fm = $('#wa-form');
+    if (!bt || !pn || !fm) return;
+    var ta = fm.msg;
+    function abrir(sim) {
+      pn.hidden = !sim; bt.setAttribute('aria-expanded', sim ? 'true' : 'false');
+      if (sim && rato) setTimeout(function () { ta.focus(); }, 60);
+    }
+    function numero() {
+      var n = ($('.wa-num').textContent || '').replace(/\D/g, '');
+      if (n.length === 9) n = '351' + n;
+      return n;
+    }
+    bt.addEventListener('click', function (e) { e.preventDefault(); abrir(pn.hidden); });
+    $('.wa-fechar').addEventListener('click', function () { abrir(false); bt.focus(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pn.hidden) { abrir(false); bt.focus(); } });
+    document.addEventListener('click', function (e) { if (!pn.hidden && !pn.contains(e.target) && !bt.contains(e.target)) abrir(false); });
+    ta.addEventListener('input', function () { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; });
+    ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && rato) { e.preventDefault(); fm.requestSubmit ? fm.requestSubmit() : fm.dispatchEvent(new Event('submit')); } });
+    fm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var n = numero(), t = ta.value.trim();
+      var url = n ? 'https://wa.me/' + n + (t ? '?text=' + encodeURIComponent(t) : '') : bt.href;
+      window.open(url, '_blank', 'noopener');
+      ta.value = ''; ta.style.height = ''; abrir(false);
+    });
+  })();
+
   /* ---------- «Receber formulário» → a app cria o pedido e envia o link por email ---------- */
   var form = $('#form-pedido'), aviso = $('#form-aviso'), feito = $('#form-feito'), t0form = Date.now();
   function avisar(msg) { aviso.textContent = msg; aviso.hidden = !msg; }
