@@ -1,21 +1,42 @@
--- whiteprints.pt — site (correr no SQL Editor do Supabase da app)
--- MELHOR AINDA: copie todo este ficheiro para o FIM do supabase_setup.sql da app.
--- Assim, sempre que correrem o SQL da app, o site continua a funcionar.
--- Seguro de repetir: não apaga nada.
--- IMPORTANTE: se voltarem a correr o supabase_setup.sql da APP, corram este a seguir
--- (o da app retira as permissões de leitura pública e o site deixa de ver os textos e trabalhos).
+-- whiteprints.pt — base de dados do site (correr no SQL Editor do Supabase da app)
+--
+-- O site vive num «compartimento» próprio da base de dados: o esquema «site».
+-- Assim, quando correm o supabase_setup.sql da APP (que retira todas as permissões
+-- públicas do esquema «public»), o site já NÃO é afetado.
+--
+-- Este ficheiro é seguro de repetir: não apaga textos, trabalhos nem pedidos.
+-- Na primeira vez, MUDA as tabelas antigas do site (public.site_*) para o esquema «site»,
+-- com todos os dados lá dentro.
+--
+-- ⚠ Passo obrigatório uma vez no painel do Supabase:
+--   Integrations → Data API → Settings → «Exposed schemas» → acrescentar  site  → Save.
+--   (em versões antigas do painel: Project Settings → API → «Exposed schemas»)
+--
 -- Quem pode alterar: só utilizadores com sessão iniciada (as contas do André e da Marina;
 -- o registo de novas contas está desligado no Supabase).
 
--- 1) Textos do site (cada linha é um texto: chave → valor)
-create table if not exists public.site_textos (
+create schema if not exists site;
+grant usage on schema site to anon, authenticated;
+
+-- 1) Mudar as tabelas antigas (se existirem) para o esquema «site», com os dados
+do $$
+declare t text;
+begin
+  foreach t in array array['site_textos','site_trabalhos','site_pedidos'] loop
+    if to_regclass('public.' || t) is not null and to_regclass('site.' || t) is null then
+      execute format('alter table public.%I set schema site', t);
+    end if;
+  end loop;
+end $$;
+
+-- 2) Tabelas (só são criadas se ainda não existirem)
+create table if not exists site.site_textos (
   chave text primary key,
   valor text not null default '',
   atualizado_em timestamptz not null default now()
 );
 
--- 2) Trabalhos da faixa «02 Trabalhos»
-create table if not exists public.site_trabalhos (
+create table if not exists site.site_trabalhos (
   id uuid primary key default gen_random_uuid(),
   titulo text not null default '',
   categoria text not null default '',
@@ -25,8 +46,7 @@ create table if not exists public.site_trabalhos (
   criado_em timestamptz not null default now()
 );
 
--- 3) Pedidos de orçamento enviados pelo formulário do site
-create table if not exists public.site_pedidos (
+create table if not exists site.site_pedidos (     -- pedidos antigos do formulário grande (só consulta)
   id uuid primary key default gen_random_uuid(),
   criado_em timestamptz not null default now(),
   detalhes text not null check (char_length(detalhes) between 1 and 4000),
@@ -38,33 +58,31 @@ create table if not exists public.site_pedidos (
   visto boolean not null default false
 );
 
-alter table public.site_textos enable row level security;
-alter table public.site_trabalhos enable row level security;
-alter table public.site_pedidos enable row level security;
+alter table site.site_textos enable row level security;
+alter table site.site_trabalhos enable row level security;
+alter table site.site_pedidos enable row level security;
 
--- Leitura pública dos textos e dos trabalhos visíveis
-drop policy if exists "site_textos ler" on public.site_textos;
-create policy "site_textos ler" on public.site_textos for select using (true);
-drop policy if exists "site_textos editar" on public.site_textos;
-create policy "site_textos editar" on public.site_textos for all to authenticated using (true) with check (true);
+-- 3) Regras: o público só LÊ textos e trabalhos visíveis; só vocês alteram
+drop policy if exists "site_textos ler" on site.site_textos;
+create policy "site_textos ler" on site.site_textos for select using (true);
+drop policy if exists "site_textos editar" on site.site_textos;
+create policy "site_textos editar" on site.site_textos for all to authenticated using (true) with check (true);
 
-drop policy if exists "site_trabalhos ler" on public.site_trabalhos;
-create policy "site_trabalhos ler" on public.site_trabalhos for select using (visivel or auth.role() = 'authenticated');
-drop policy if exists "site_trabalhos editar" on public.site_trabalhos;
-create policy "site_trabalhos editar" on public.site_trabalhos for all to authenticated using (true) with check (true);
+drop policy if exists "site_trabalhos ler" on site.site_trabalhos;
+create policy "site_trabalhos ler" on site.site_trabalhos for select using (visivel or auth.role() = 'authenticated');
+drop policy if exists "site_trabalhos editar" on site.site_trabalhos;
+create policy "site_trabalhos editar" on site.site_trabalhos for all to authenticated using (true) with check (true);
 
--- Pedidos: qualquer visitante pode ENVIAR; só vocês podem ver, marcar e apagar
-drop policy if exists "site_pedidos enviar" on public.site_pedidos;
-create policy "site_pedidos enviar" on public.site_pedidos for insert to anon, authenticated with check (visto = false);
-drop policy if exists "site_pedidos gerir" on public.site_pedidos;
-create policy "site_pedidos gerir" on public.site_pedidos for all to authenticated using (true) with check (true);
+drop policy if exists "site_pedidos enviar" on site.site_pedidos;
+drop policy if exists "site_pedidos gerir" on site.site_pedidos;
+create policy "site_pedidos gerir" on site.site_pedidos for all to authenticated using (true) with check (true);
 
-grant usage on schema public to anon, authenticated;
-grant select on public.site_textos, public.site_trabalhos to anon;
-grant insert on public.site_pedidos to anon;
-grant all on public.site_textos, public.site_trabalhos, public.site_pedidos to authenticated;
+-- 4) Permissões (no esquema «site»: o SQL da app não mexe aqui)
+grant select on site.site_textos, site.site_trabalhos to anon;
+revoke insert on site.site_pedidos from anon;
+grant all on site.site_textos, site.site_trabalhos, site.site_pedidos to authenticated;
 
--- 4) Imagens: bucket público «site» (fotos dos trabalhos e imagem de partilha)
+-- 5) Imagens: bucket público «site» (fotos dos trabalhos e imagem de partilha)
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('site', 'site', true, 10485760, array['image/jpeg','image/png','image/webp'])
 on conflict (id) do update set public = true;
@@ -78,13 +96,14 @@ create policy "site imagens alterar" on storage.objects for update to authentica
 drop policy if exists "site imagens apagar" on storage.objects;
 create policy "site imagens apagar" on storage.objects for delete to authenticated using (bucket_id = 'site');
 
--- 5) «Receber formulário» no site → igual a carregar em «Novo pedido» na app:
+-- 6) «Receber formulário» no site → igual a carregar em «Novo pedido» na app:
 --    cria (ou encontra) o cliente pelo email, cria o trabalho «Pedido recebido» com link,
 --    e envia automaticamente ao cliente o email com o link pedido.html para preencher.
---    Se a mesma pessoa pedir outra vez nas 24 h seguintes e ainda não preencheu, reenvia o mesmo link
---    em vez de criar outro trabalho.
+--    Se a mesma pessoa pedir outra vez nas 24 h seguintes e ainda não preencheu, reenvia o mesmo link.
+--    A função fica no esquema «site» mas trabalha com as tabelas da app (clientes, trabalhos…).
 DROP FUNCTION IF EXISTS public.wp_site_submit(text, jsonb);
-CREATE OR REPLACE FUNCTION public.wp_site_request(p_name text, p_email text, p_website text DEFAULT NULL) RETURNS jsonb
+DROP FUNCTION IF EXISTS public.wp_site_request(text, text, text);
+CREATE OR REPLACE FUNCTION site.wp_site_request(p_name text, p_email text, p_website text DEFAULT NULL) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE
     v_name text := left(btrim(coalesce(p_name, '')), 200);
@@ -133,5 +152,8 @@ BEGIN
     RETURN jsonb_build_object('ok', true, 'reference', v_ref, 'email_enviado', v_ok);
 END $$;
 
-REVOKE ALL ON FUNCTION public.wp_site_request(text, text, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.wp_site_request(text, text, text) TO anon, authenticated;
+REVOKE ALL ON FUNCTION site.wp_site_request(text, text, text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION site.wp_site_request(text, text, text) TO anon, authenticated;
+
+-- 7) Avisar a API das mudanças
+notify pgrst, 'reload schema';

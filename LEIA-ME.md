@@ -115,7 +115,16 @@ GitHub → repositório → **Add file → Upload files** → arrastar por cima 
 | Admin diz «Falta ligar o site ao Supabase» | `js/config.js` vazio ou mal colado. |
 | Admin: «Email ou palavra-passe incorretos» | Use as contas da app; confirme em Supabase → Authentication → Users. |
 | Erro ao guardar/enviar imagens no admin | O `supabase_site.sql` não foi corrido (ou deu erro) — corra-o outra vez. |
-| O site deixou de mostrar os textos/trabalhos do admin (mas o admin guarda) | Correram o `supabase_setup.sql` da app, que retira as permissões públicas. Corram outra vez o `supabase_site.sql`. |
-| Formulário diz «Não foi possível enviar» | Igual: falta a tabela `site_pedidos` → corra o SQL. |
+| O site deixou de mostrar os textos/trabalhos do admin (mas o admin guarda) | Desde 10/12/2026 o site vive no esquema `site` da base de dados e o `supabase_setup.sql` da app já não lhe mexe. Se voltar a acontecer: confirmem que `site` está em Integrations → Data API → Settings → «Exposed schemas» e corram outra vez o `supabase_site.sql` (é seguro repetir). |
+| Formulário diz «Não foi possível enviar» | Corram outra vez o `supabase_site.sql` e confirmem o esquema `site` nas «Exposed schemas». |
 | GitHub Pages diz «DNS check unsuccessful» | Espere; confirme os 4 registos `A` e o `CNAME` de `www`. |
 | O email info@ deixou de funcionar | Foram apagados registos `MX`/`TXT` — reponha-os como estavam. |
+
+
+## Base de dados: o esquema «site» (desde 10/12/2026)
+
+As tabelas do site (`site_textos`, `site_trabalhos`, `site_pedidos`) e a função `wp_site_request` estão no esquema **`site`**, e não no `public`.
+O `supabase_setup.sql` da app retira todas as permissões públicas do esquema `public` — por isso o site foi separado.
+**Não é preciso pôr nada do site no SQL da app.** O site só precisa de:
+1. ter corrido o `supabase_site.sql` (seguro de repetir);
+2. `site` na lista «Exposed schemas» do Supabase (Integrations → Data API → Settings).

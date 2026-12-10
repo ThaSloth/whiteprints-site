@@ -151,7 +151,7 @@
 
   /* ---------- conteúdos do admin (Supabase) ---------- */
   function api(caminho) {
-    return fetch(CFG.supabaseUrl + '/rest/v1/' + caminho, { headers: { apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + CFG.supabaseAnonKey } })
+    return fetch(CFG.supabaseUrl + '/rest/v1/' + caminho, { headers: { apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + CFG.supabaseAnonKey, 'Accept-Profile': 'site' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -239,7 +239,7 @@
     var btn = form.querySelector('.enviar'), txt = btn.textContent; btn.disabled = true; btn.textContent = 'A enviar…';
     fetch(CFG.supabaseUrl + '/rest/v1/rpc/wp_site_request', {
       method: 'POST',
-      headers: { apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + CFG.supabaseAnonKey, 'Content-Type': 'application/json' },
+      headers: { apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + CFG.supabaseAnonKey, 'Content-Type': 'application/json', 'Content-Profile': 'site', 'Accept-Profile': 'site' },
       body: JSON.stringify({ p_name: nome, p_email: em, p_website: f.website.value || null })
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j && j.message ? j.message : ''); return j; });

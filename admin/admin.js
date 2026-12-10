@@ -12,7 +12,7 @@
     : !/^https:\/\/.+/.test(CFG.supabaseUrl) ? 'O Project URL no js/config.js tem de começar por https:// — está: ' + CFG.supabaseUrl
     : !CFG.supabaseAnonKey ? 'O js/config.js não tem a chave anon / publishable.' : '';
   if (diag) { $('#diag').textContent = diag + ' Se acabou de alterar o ficheiro, espere 2 minutos e recarregue com ⌘⇧R.'; $('#ecra-config').hidden = false; return; }
-  var supa = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
+  var supa = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { db: { schema: 'site' } });   // o site vive no esquema «site»
   var BUCKET = 'site';
   function urlPub(path) { return supa.storage.from(BUCKET).getPublicUrl(path).data.publicUrl; }
 
@@ -22,7 +22,14 @@
     var el = $('#estado'); el.textContent = msg; el.className = 'estado ' + (tipo || ''); el.hidden = false;
     clearTimeout(tEstado); tEstado = setTimeout(function () { el.hidden = true; }, tipo === 'mau' ? 7000 : 2600);
   }
-  function falhou(err) { console.error(err); estado('Algo correu mal: ' + (err && err.message ? err.message : err), 'mau'); }
+  function falhou(err) {
+    console.error(err);
+    var m = err && err.message ? err.message : String(err);
+    if (/schema must be one of|PGRST106|Invalid schema/i.test(m + (err && err.code || '')))
+      m = 'falta ativar o esquema «site» no Supabase (Integrations → Data API → Settings → Exposed schemas → acrescentar site).';
+    else if (/permission denied/i.test(m)) m = 'sem permissão na base de dados — corram outra vez o supabase_site.sql no Supabase. (' + m + ')';
+    estado('Algo correu mal: ' + m, 'mau');
+  }
 
   /* ---------- sessão ---------- */
   function mostrar(sessao) {
